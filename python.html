@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python 编程练习题（含答案）</title>
+    <style>
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; line-height: 1.8; margin: 0; padding: 20px; background-color: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        h2 { color: #3498db; margin: 40px 0 20px; padding-left: 10px; border-left: 4px solid #3498db; }
+        .programming, .choice, .fill { margin-bottom: 30px; }
+        .question { margin: 25px 0; padding: 15px; background: #f5fafe; border-radius: 6px; }
+        .question h3 { margin: 0 0 10px; color: #2c3e50; font-size: 18px; }
+        .code-block { background: #f8f8f8; padding: 15px; border-radius: 4px; font-family: "Consolas", monospace; overflow-x: auto; margin: 10px 0; }
+        .answer { margin-top: 10px; padding: 10px; background: #e8f4f8; border-radius: 4px; color: #27ae60; font-weight: 500; }
+        .choice-options { list-style: none; padding: 0; margin: 10px 0; }
+        .choice-options li { margin: 8px 0; padding-left: 20px; position: relative; }
+        .choice-options li:before { content: "□"; position: absolute; left: 0; color: #3498db; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Python 编程练习题及答案</h1>
+
+        <!-- 编程题部分 -->
+        <section class="programming">
+            <h2>一、编程题（3 道）</h2>
+
+            <div class="question">
+                <h3>1. 编写 Python 程序，输入一个正整数 n，计算并输出 n 的阶乘（n! = 1×2×3×…×n，规定 0! = 1）。</h3>
+                <div class="code-block">
+                    # 阶乘计算程序
+                    n = int(input("请输入一个正整数: "))
+                    if n == 0:
+                        print(1)
+                    else:
+                        result = 1
+                        for i in range(1, n+1):
+                            result *= i
+                        print(f"{n}的阶乘是: {result}")
+                </div>
+                <div class="answer">答案：程序运行后输入正整数，将输出对应阶乘结果（0 输入时输出 1）</div>
+            </div>
+
+            <div class="question">
+                <h3>2. 已知列表 scores = [85, 92, 78, 90, 88, 65, 72, 95, 80, 83]，编写程序筛选出列表中大于 80 的成绩，并将这些成绩按从大到小的顺序排序后输出。</h3>
+                <div class="code-block">
+                    # 成绩筛选与排序
+                    scores = [85, 92, 78, 90, 88, 65, 72, 95, 80, 83]
+                    filtered_scores = [s for s in scores if s > 80]
+                    filtered_scores.sort(reverse=True)
+                    print("大于 80 且排序后的成绩:", filtered_scores)
+                </div>
+                <div class="answer">答案：输出结果为 [95, 92, 90, 88, 85, 83]</div>
+            </div>
+
+            <div class="question">
+                <h3>3. 编写 Python 函数 is_palindrome(s)，判断输入的字符串 s 是否为回文（回文指正读和反读都相同的字符串，忽略大小写和空格，例如 “Madam, I'm Adam” 是回文），是则返回 True，否则返回 False。</h3>
+                <div class="code-block">
+                    # 回文判断函数
+                    def is_palindrome(s):
+                        # 处理字符串：忽略大小写、空格和标点
+                        processed = ''.join([c.lower() for c in s if c.isalnum()])
+                        return processed == processed[::-1]
+
+                    # 测试示例
+                    print(is_palindrome("Madam, I'm Adam"))  # 输出 True
+                    print(is_palindrome("Hello World"))      # 输出 False
+                </div>
+                <div class="answer">答案：函数会返回布尔值，符合回文规则返回 True，否则返回 False</div>
+            </div>
+        </section>
+
+        <!-- 选择题部分 -->
+        <section class="choice">
+            <h2>二、选择题（20 道）</h2>
+
+            <div class="question">
+                <h3>1. 下列关于 Python 变量命名的说法，正确的是（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. 变量名可以以数字开头</li>
+                    <li>B. 变量名可以包含空格</li>
+                    <li>C. 变量名可以使用下划线连接单词（如 my_variable）</li>
+                    <li>D. 变量名可以使用 Python 关键字（如 if）</li>
+                </ul>
+                <div class="answer">答案：C</div>
+            </div>
+
+            <div class="question">
+                <h3>2. 在 Python 中，下列哪个函数可以用于获取字符串的长度？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. len()</li>
+                    <li>B. length()</li>
+                    <li>C. size()</li>
+                    <li>D. count()</li>
+                </ul>
+                <div class="answer">答案：A</div>
+            </div>
+
+            <div class="question">
+                <h3>3. 执行代码 print(3 * 2 ** 2) 的结果是（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. 36</li>
+                    <li>B. 12</li>
+                    <li>C. 18</li>
+                    <li>D. 24</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>4. 下列哪种数据类型在 Python 中是不可变的？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. 列表（list）</li>
+                    <li>B. 元组（tuple）</li>
+                    <li>C. 字典（dict）</li>
+                    <li>D. 集合（set）</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>5. 执行代码 print("hello" + "world") 的结果是（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. helloworld</li>
+                    <li>B. hello world</li>
+                    <li>C. hello,world</li>
+                    <li>D. 报错</li>
+                </ul>
+                <div class="answer">答案：A</div>
+            </div>
+
+            <div class="question">
+                <h3>6. 下列哪个方法可以向列表末尾添加一个元素？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. insert()</li>
+                    <li>B. append()</li>
+                    <li>C. extend()</li>
+                    <li>D. add()</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>7. 执行代码 a = [1, 2, 3]; print(a[::-1]) 的结果是（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. [1, 2, 3]</li>
+                    <li>B. [3, 2, 1]</li>
+                    <li>C. [1]</li>
+                    <li>D. [3]</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>8. 在 Python 中，字典的键值对通过哪种方式访问？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. 索引（如 dict[0]）</li>
+                    <li>B. 键（如 dict["key"]）</li>
+                    <li>C. 值（如 dict[value]）</li>
+                    <li>D. 位置（如 dict[1]）</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>9. 执行代码 for i in range(3): print(i) 的输出结果是（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. 0 1 2</li>
+                    <li>B. 1 2 3</li>
+                    <li>C. 0 1 2 3</li>
+                    <li>D. 1 2</li>
+                </ul>
+                <div class="answer">答案：A</div>
+            </div>
+
+            <div class="question">
+                <h3>10. 下列哪个关键字用于跳出当前循环？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. continue</li>
+                    <li>B. pass</li>
+                    <li>C. break</li>
+                    <li>D. exit</li>
+                </ul>
+                <div class="answer">答案：C</div>
+            </div>
+
+            <div class="question">
+                <h3>11. 执行代码 print(10 % 3) 的结果是（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. 3</li>
+                    <li>B. 1</li>
+                    <li>C. 3.333</li>
+                    <li>D. 0</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>12. 下列哪个方法可以将字符串中的小写字母转换为大写？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. lower()</li>
+                    <li>B. upper()</li>
+                    <li>C. capitalize()</li>
+                    <li>D. swapcase()</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>13. 执行代码 a = (1, 2, 3); a[0] = 4 会出现什么结果？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. 元组变为 (4, 2, 3)</li>
+                    <li>B. 报错（TypeError）</li>
+                    <li>C. 无任何变化</li>
+                    <li>D. 元组变为 (1, 4, 3)</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>14. 在 Python 中，下列哪个函数可以用于生成随机整数？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. random.random()</li>
+                    <li>B. random.randint(a, b)</li>
+                    <li>C. random.uniform(a, b)</li>
+                    <li>D. random.shuffle()</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>15. 执行代码 print(bool("")) 的结果是（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. True</li>
+                    <li>B. False</li>
+                    <li>C. 0</li>
+                    <li>D. ""</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>16. 下列哪个语句可以定义一个函数？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. function my_func():</li>
+                    <li>B. def my_func():</li>
+                    <li>C. func my_func():</li>
+                    <li>D. define my_func():</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>17. 执行代码 a = [1, 2, 3]; b = a; b.append(4); print(a) 的结果是（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. [1, 2, 3]</li>
+                    <li>B. [1, 2, 3, 4]</li>
+                    <li>C. [4]</li>
+                    <li>D. 报错</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>18. 下列哪个方法可以删除字典中的指定键值对？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. dict.remove(key)</li>
+                    <li>B. dict.pop(key)</li>
+                    <li>C. dict.delete(key)</li>
+                    <li>D. dict.clear(key)</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>19. 执行代码 print(round(3.1415, 2)) 的结果是（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. 3.14</li>
+                    <li>B. 3.1415</li>
+                    <li>C. 3</li>
+                    <li>D. 3.1</li>
+                </ul>
+                <div class="answer">答案：A</div>
+            </div>
+
+            <div class="question">
+                <h3>20. 在 Python 中，下列哪个语句用于捕获异常？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. try...except</li>
+                    <li>B. if...else</li>
+                    <li>C. for...else</li>
+                    <li>D. while...break</li>
+                </ul>
+                <div class="answer">答案：A</div>
+            </div>
+        </section>
+
+        <!-- 填空题部分 -->
+        <section class="fill">
+            <h2>三、填空题（10 道）</h2>
+
+            <div class="question">
+                <h3>1. 执行代码 a = 5; b = 2; print(a // b) 的结果是______。</h3>
+                <div class="answer">答案：2</div>
+            </div>
+
+            <div class="question">
+                <h3>2. 已知字符串 s = "Python"，执行 s[1:4] 得到的子串是______。</h3>
+                <div class="answer">答案：yth</div>
+            </div>
+
+            <div class="question">
+                <h3>3. 列表 nums = [3, 1, 2]，执行 nums.sort() 后，列表变为______。</h3>
+                <div class="answer">答案：[1, 2, 3]</div>
+            </div>
+
+            <div class="question">
+                <h3>4. 字典 student = {"name": "张三", "age": 20}，执行 student.get("grade", "大一") 的结果是______。</h3>
+                <div class="answer">答案：大一</div>
+            </div>
+
+            <div class="question">
+                <h3>5. 执行代码 print("I love Python"[7:]) 的结果是______。</h3>
+                <div class="answer">答案：Python</div>
+            </div>
+
+            <div class="question">
+                <h3>6. 已知 x = 3，执行 x *= 2 后，x 的值是______。</h3>
+                <div class="answer">答案：6</div>
+            </div>
+
+            <div class="question">
+                <h3>7. 元组 t = (1, 2, 3)，执行 print(t[-2]) 的结果是______。</h3>
+                <div class="answer">答案：2</div>
+            </div>
+
+            <div class="question">
+                <h3>8. 执行代码 print(len(set([1, 2, 2, 3]))) 的结果是______。</h3>
+                <div class="answer">答案：3</div>
+            </div>
+
+            <div class="question">
+                <h3>9. 函数定义 def add(a, b=2): return a + b，调用 add(3) 的结果是______。</h3>
+                <div class="answer">答案：5</div>
+            </div>
+
+            <div class="question">
+                <h3>10. 执行代码 print("abracadabra".count("a")) 的结果是______。</h3>
+                <div class="answer">答案：5</div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

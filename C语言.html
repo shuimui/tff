@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C语言编程练习题（含答案）</title>
+    <style>
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; line-height: 1.8; margin: 0; padding: 20px; background-color: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        h2 { color: #3498db; margin: 40px 0 20px; padding-left: 10px; border-left: 4px solid #3498db; }
+        .programming, .choice, .fill { margin-bottom: 30px; }
+        .question { margin: 25px 0; padding: 15px; background: #f5fafe; border-radius: 6px; }
+        .question h3 { margin: 0 0 10px; color: #2c3e50; font-size: 18px; }
+        .code-block { background: #f8f8f8; padding: 15px; border-radius: 4px; font-family: "Consolas", monospace; overflow-x: auto; margin: 10px 0; }
+        .answer { margin-top: 10px; padding: 10px; background: #e8f4f8; border-radius: 4px; color: #27ae60; font-weight: 500; }
+        .choice-options { list-style: none; padding: 0; margin: 10px 0; }
+        .choice-options li { margin: 8px 0; padding-left: 20px; position: relative; }
+        .choice-options li:before { content: "□"; position: absolute; left: 0; color: #3498db; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>C语言编程练习题及答案</h1>
+
+        <!-- 编程题部分 -->
+        <section class="programming">
+            <h2>一、编程题（3 道）</h2>
+
+            <div class="question">
+                <h3>1. 编写 C 程序，输入一个正整数 n，计算并输出 n 的阶乘（n! = 1×2×3×…×n，规定 0! = 1）。</h3>
+                <div class="code-block">
+                    #include &lt;stdio.h&gt;
+                    int main() {
+                        int n, i;
+                        long long factorial = 1;
+                        
+                        printf("请输入一个正整数: ");
+                        scanf("%d", &n);
+                        
+                        // 处理0和负数的情况
+                        if (n < 0) {
+                            printf("错误！负数没有阶乘。\n");
+                        } else {
+                            for (i = 1; i <= n; ++i) {
+                                factorial *= i;
+                            }
+                            printf("%d的阶乘 = %lld\n", n, factorial);
+                        }
+                        
+                        return 0;
+                    }
+                </div>
+                <div class="answer">答案：程序运行后输入正整数，将输出对应阶乘结果（0输入时输出1，负数提示错误）</div>
+            </div>
+
+            <div class="question">
+                <h3>2. 编写 C 程序，实现从键盘输入10个整数，找出其中的最大值和最小值并输出。</h3>
+                <div class="code-block">
+                    #include &lt;stdio.h&gt;
+                    int main() {
+                        int numbers[10];
+                        int i, max, min;
+                        
+                        printf("请输入10个整数: ");
+                        for (i = 0; i < 10; ++i) {
+                            scanf("%d", &numbers[i]);
+                        }
+                        
+                        // 初始化最大值和最小值
+                        max = numbers[0];
+                        min = numbers[0];
+                        
+                        // 找出最大值和最小值
+                        for (i = 1; i < 10; ++i) {
+                            if (numbers[i] > max) {
+                                max = numbers[i];
+                            }
+                            if (numbers[i] < min) {
+                                min = numbers[i];
+                            }
+                        }
+                        
+                        printf("最大值: %d\n", max);
+                        printf("最小值: %d\n", min);
+                        
+                        return 0;
+                    }
+                </div>
+                <div class="answer">答案：程序会接收10个整数输入，然后输出其中的最大值和最小值</div>
+            </div>
+
+            <div class="question">
+                <h3>3. 编写一个 C 函数，判断一个数是否为素数（只能被1和自身整除的大于1的整数），并在主函数中调用该函数进行验证。</h3>
+                <div class="code-block">
+                    #include &lt;stdio.h&gt;
+                    #include &lt;math.h&gt;
+                    
+                    // 判断素数的函数
+                    int is_prime(int num) {
+                        int i;
+                        // 小于2的数不是素数
+                        if (num <= 1) {
+                            return 0;
+                        }
+                        // 2是素数
+                        if (num == 2) {
+                            return 1;
+                        }
+                        // 偶数不是素数
+                        if (num % 2 == 0) {
+                            return 0;
+                        }
+                        // 检查从3到sqrt(num)的奇数
+                        for (i = 3; i <= sqrt(num); i += 2) {
+                            if (num % i == 0) {
+                                return 0;
+                            }
+                        }
+                        return 1;
+                    }
+                    
+                    int main() {
+                        int num;
+                        printf("请输入一个整数: ");
+                        scanf("%d", &num);
+                        
+                        if (is_prime(num)) {
+                            printf("%d是素数\n", num);
+                        } else {
+                            printf("%d不是素数\n", num);
+                        }
+                        
+                        return 0;
+                    }
+                </div>
+                <div class="answer">答案：函数is_prime()会返回1（是素数）或0（不是素数），主函数根据返回值输出相应结果</div>
+            </div>
+        </section>
+
+        <!-- 选择题部分 -->
+        <section class="choice">
+            <h2>二、选择题（20 道）</h2>
+
+            <div class="question">
+                <h3>1. 下列哪个是 C 语言的基本数据类型？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. string</li>
+                    <li>B. int</li>
+                    <li>C. bool</li>
+                    <li>D. array</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>2. C 语言中，以下哪个不是合法的标识符？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. var1</li>
+                    <li>B. _var</li>
+                    <li>C. 1var</li>
+                    <li>D. var_name</li>
+                </ul>
+                <div class="answer">答案：C</div>
+            </div>
+
+            <div class="question">
+                <h3>3. 执行以下代码后，输出结果是（ ）
+                <br>int a = 5;
+                <br>printf("%d", a++);</h3>
+                <ul class="choice-options">
+                    <li>A. 4</li>
+                    <li>B. 5</li>
+                    <li>C. 6</li>
+                    <li>D. 7</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>4. C 语言中，数组的下标是从几开始的？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. -1</li>
+                    <li>B. 0</li>
+                    <li>C. 1</li>
+                    <li>D. 任意值</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>5. 以下哪个函数用于从标准输入读取一个整数？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. getint()</li>
+                    <li>B. read()</li>
+                    <li>C. scanf()</li>
+                    <li>D. input()</li>
+                </ul>
+                <div class="answer">答案：C</div>
+            </div>
+
+            <div class="question">
+                <h3>6. 下列哪个关键字用于定义常量？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. const</li>
+                    <li>B. define</li>
+                    <li>C. static</li>
+                    <li>D. final</li>
+                </ul>
+                <div class="answer">答案：A</div>
+            </div>
+
+            <div class="question">
+                <h3>7. 执行以下代码后，输出结果是（ ）
+                <br>int a = 10, b = 3;
+                <br>printf("%d", a % b);</h3>
+                <ul class="choice-options">
+                    <li>A. 3</li>
+                    <li>B. 1</li>
+                    <li>C. 0</li>
+                    <li>D. 4</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>8. C 语言中，指针变量存储的是什么？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. 一个数值</li>
+                    <li>B. 一个字符</li>
+                    <li>C. 一个内存地址</li>
+                    <li>D. 一个函数</li>
+                </ul>
+                <div class="answer">答案：C</div>
+            </div>
+
+            <div class="question">
+                <h3>9. 以下哪个循环语句至少会执行一次循环体？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. for</li>
+                    <li>B. while</li>
+                    <li>C. do-while</li>
+                    <li>D. if</li>
+                </ul>
+                <div class="answer">答案：C</div>
+            </div>
+
+            <div class="question">
+                <h3>10. 下列哪个函数用于动态分配内存？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. malloc()</li>
+                    <li>B. alloc()</li>
+                    <li>C. new()</li>
+                    <li>D. create()</li>
+                </ul>
+                <div class="answer">答案：A</div>
+            </div>
+
+            <div class="question">
+                <h3>11. C 语言中，以下哪个运算符的优先级最高？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. +</li>
+                    <li>B. *</li>
+                    <li>C. ()</li>
+                    <li>D. =</li>
+                </ul>
+                <div class="answer">答案：C</div>
+            </div>
+
+            <div class="question">
+                <h3>12. 以下代码的输出结果是（ ）
+                <br>int x = 5;
+                <br>if (x > 10)
+                <br>&nbsp;&nbsp;printf("A");
+                <br>else if (x > 3)
+                <br>&nbsp;&nbsp;printf("B");
+                <br>else
+                <br>&nbsp;&nbsp;printf("C");</h3>
+                <ul class="choice-options">
+                    <li>A. A</li>
+                    <li>B. B</li>
+                    <li>C. C</li>
+                    <li>D. 无输出</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>13. 关于 C 语言函数，下列说法正确的是（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. 函数必须有返回值</li>
+                    <li>B. 函数可以嵌套定义</li>
+                    <li>C. 函数可以没有参数</li>
+                    <li>D. 主函数可以被其他函数调用</li>
+                </ul>
+                <div class="answer">答案：C</div>
+            </div>
+
+            <div class="question">
+                <h3>14. 以下哪个是 C 语言的注释方式？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. // 这是注释</li>
+                    <li>B. /* 这是注释 */</li>
+                    <li>C. 以上两种都是</li>
+                    <li>D. <!-- 这是注释 --></li>
+                </ul>
+                <div class="answer">答案：C</div>
+            </div>
+
+            <div class="question">
+                <h3>15. 执行以下代码后，数组 a 的长度是（ ）
+                <br>int a[] = {1, 2, 3, 4, 5};</h3>
+                <ul class="choice-options">
+                    <li>A. 4</li>
+                    <li>B. 5</li>
+                    <li>C. 6</li>
+                    <li>D. 不确定</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>16. 下列哪个关键字用于终止当前循环？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. continue</li>
+                    <li>B. break</li>
+                    <li>C. exit</li>
+                    <li>D. return</li>
+                </ul>
+                <div class="answer">答案：B</div>
+            </div>
+
+            <div class="question">
+                <h3>17. C 语言中，字符串的结束标志是什么？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. \0</li>
+                    <li>B. \n</li>
+                    <li>C. ;</li>
+                    <li>D. 空格</li>
+                </ul>
+                <div class="answer">答案：A</div>
+            </div>
+
+            <div class="question">
+                <h3>18. 以下哪个函数用于计算两个整数的和？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. sum()</li>
+                    <li>B. add()</li>
+                    <li>C. plus()</li>
+                    <li>D. 以上都不是，需要自己定义</li>
+                </ul>
+                <div class="answer">答案：D</div>
+            </div>
+
+            <div class="question">
+                <h3>19. 执行以下代码后，输出结果是（ ）
+                <br>int i;
+                <br>for(i = 0; i < 3; i++) {
+                <br>&nbsp;&nbsp;printf("%d ", i);
+                <br>}</h3>
+                <ul class="choice-options">
+                    <li>A. 0 1 2</li>
+                    <li>B. 1 2 3</li>
+                    <li>C. 0 1 2 3</li>
+                    <li>D. 1 2</li>
+                </ul>
+                <div class="answer">答案：A</div>
+            </div>
+
+            <div class="question">
+                <h3>20. 在 C 语言中，以下哪个不是合法的循环语句？（ ）</h3>
+                <ul class="choice-options">
+                    <li>A. for</li>
+                    <li>B. while</li>
+                    <li>C. do-while</li>
+                    <li>D. loop</li>
+                </ul>
+                <div class="answer">答案：D</div>
+            </div>
+        </section>
+
+        <!-- 填空题部分 -->
+        <section class="fill">
+            <h2>三、填空题（10 道）</h2>
+
+            <div class="question">
+                <h3>1. C 程序的执行从______函数开始。</h3>
+                <div class="answer">答案：main</div>
+            </div>
+
+            <div class="question">
+                <h3>2. 声明一个能存储5个整数的数组，正确的语句是______。</h3>
+                <div class="answer">答案：int arr[5];</div>
+            </div>
+
+            <div class="question">
+                <h3>3. 要输出一个字符串，printf函数的格式控制符是______。</h3>
+                <div class="answer">答案：%s</div>
+            </div>
+
+            <div class="question">
+                <h3>4. 表达式 3 + 4 * 2 的计算结果是______。</h3>
+                <div class="answer">答案：11</div>
+            </div>
+
+            <div class="question">
+                <h3>5. 定义一个指向整数的指针变量p，正确的语句是______。</h3>
+                <div class="answer">答案：int *p;</div>
+            </div>
+
+            <div class="question">
+                <h3>6. 函数调用时，实参和形参之间的数据传递方式是______传递。</h3>
+                <div class="answer">答案：值</div>
+            </div>
+
+            <div class="question">
+                <h3>7. 执行语句 int a = 10; a += 5; 后，变量a的值是______。</h3>
+                <div class="answer">答案：15</div>
+            </div>
+
+            <div class="question">
+                <h3>8. 要打开一个文件进行读写操作，fopen函数的打开模式参数是______。</h3>
+                <div class="answer">答案："r+"</div>
+            </div>
+
+            <div class="question">
+                <h3>9. 预处理命令是以______符号开头的。</h3>
+                <div class="answer">答案：#</div>
+            </div>
+
+            <div class="question">
+                <h3>10. 已知 int x = 5; 则表达式 (x > 5) ? 10 : 20 的值是______。</h3>
+                <div class="answer">答案：20</div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
